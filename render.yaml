@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: lumiveda-candles
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: MERCHANT_UPI_ID
+        value: 8088236759@superyes
+      - key: MERCHANT_NAME
+        value: GRATIAN MASCARENHAS
+      - key: SHOP_NAME
+        value: LumiVeda Candles

@@ -1,0 +1,249 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createAppServer } = require('../server');
+
+let server;
+let baseUrl;
+
+test.before(async () => {
+  server = createAppServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  baseUrl = `http://127.0.0.1:${port}`;
+});
+
+test.after(async () => {
+  if (server) {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+async function jsonReq(path, options = {}) {
+  const res = await fetch(`${baseUrl}${path}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  const body = await res.json();
+  return { status: res.status, headers: res.headers, body };
+}
+
+test('serves homepage HTML and static candle images', async () => {
+  const home = await fetch(`${baseUrl}/`);
+  assert.equal(home.status, 200);
+  const html = await home.text();
+  assert.ok(html.includes('LumiVeda'));
+
+  const img = await fetch(`${baseUrl}/images/hero-candles.jpg`);
+  assert.equal(img.status, 200);
+  assert.equal(img.headers.get('content-type'), 'image/jpeg');
+
+  const qr = await jsonReq('/api/upi-qr?amount=899');
+  assert.equal(qr.status, 200);
+  assert.ok(qr.body.qrDataUrl.startsWith('data:image/png;base64,'));
+  assert.ok(qr.body.upiUri.includes('am=899.00'));
+  assert.ok(qr.body.upiUri.includes('8088236759%40superyes'));
+});
+
+test('catalog supports all 4 categories, search, price, and sorting', async () => {
+  const all = await jsonReq('/api/products');
+  assert.equal(all.status, 200);
+  assert.equal(all.body.products.length, 12);
+
+  for (const cat of ['scented', 'decorative', 'hamper', 'gift']) {
+    const res = await jsonReq(`/api/products?category=${cat}`);
+    assert.equal(res.status, 200);
+    assert.equal(res.body.products.length, 3);
+    assert.ok(res.body.products.every((p) => p.category === cat));
+  }
+
+  const searchRes = await jsonReq('/api/products?search=sandalwood');
+  assert.ok(searchRes.body.products.some((p) => p.slug === 'amber-sandalwood-apothecary'));
+
+  const cheapRes = await jsonReq('/api/products?maxPrice=800&sort=price_asc');
+  assert.ok(cheapRes.body.products.every((p) => p.price <= 800));
+});
+
+test('user registration, login, cart, wishlist, UPI & COD checkout, tracking, and reviews', async () => {
+  const email = `test_${Date.now()}@example.com`;
+  const reg = await jsonReq('/api/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({
+      name: 'Riya Tester',
+      email,
+      phone: '9876543211',
+      password: 'Password123',
+      guestCart: [{ productId: 1, quantity: 2 }],
+      guestWishlist: [2]
+    })
+  });
+  assert.equal(reg.status, 201);
+  assert.ok(reg.body.token);
+  assert.equal(reg.body.cart.length, 1);
+  assert.equal(reg.body.cart[0].quantity, 2);
+  assert.equal(reg.body.wishlist.length, 1);
+
+  const authHeader = { Authorization: `Bearer ${reg.body.token}` };
+
+  // Add another item to cart & toggle wishlist
+  const addCart = await jsonReq('/api/cart', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({ productId: 4, quantity: 1 })
+  });
+  assert.equal(addCart.status, 200);
+  assert.equal(addCart.body.cart.length, 2);
+
+  const wishToggle = await jsonReq('/api/wishlist/toggle', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({ productId: 3 })
+  });
+  assert.equal(wishToggle.status, 200);
+  assert.equal(wishToggle.body.saved, true);
+
+  // Reject unpaid UPI order without Transaction ID / confirmation
+  const unpaidUpiOrder = await jsonReq('/api/orders', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({
+      customerName: 'Riya Tester',
+      customerEmail: email,
+      customerPhone: '9876543211',
+      shippingAddress: '14 Lotus Residency, MG Road',
+      city: 'Jaipur',
+      pincode: '302001',
+      paymentMethod: 'UPI',
+      upiId: 'riya@okaxis'
+    })
+  });
+  assert.equal(unpaidUpiOrder.status, 400);
+
+  // Place verified UPI order
+  const upiOrder = await jsonReq('/api/orders', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({
+      customerName: 'Riya Tester',
+      customerEmail: email,
+      customerPhone: '9876543211',
+      shippingAddress: '14 Lotus Residency, MG Road',
+      city: 'Jaipur',
+      pincode: '302001',
+      paymentMethod: 'UPI',
+      upiId: 'riya@okaxis',
+      upiTransactionId: '412345678901',
+      paymentConfirmed: true,
+      couponCode: 'GLOW10'
+    })
+  });
+  assert.equal(upiOrder.status, 201);
+  assert.equal(upiOrder.body.order.payment_method, 'UPI');
+  assert.equal(upiOrder.body.order.payment_status, 'UTR Submitted (Verifying)');
+  assert.equal(upiOrder.body.order.upi_transaction_id, '412345678901');
+  assert.ok(upiOrder.body.order.awb_number.startsWith('EKRT'));
+  assert.ok(upiOrder.body.order.order_number.startsWith('LUM-'));
+
+  // Admin logs in, verifies UPI payment, and pushes Ekart tracking updates
+  const adminLogin = await jsonReq('/api/admin/login', {
+    method: 'POST',
+    body: JSON.stringify({ password: process.env.ADMIN_PASSWORD || 'LumiAdmin@2026' })
+  });
+  assert.equal(adminLogin.status, 200);
+  const adminHeader = { Authorization: `Bearer ${adminLogin.body.token}` };
+
+  const verifyUpi = await jsonReq(`/api/admin/orders/${upiOrder.body.order.order_number}/verify-payment`, {
+    method: 'POST',
+    headers: adminHeader,
+    body: JSON.stringify({ action: 'approve' })
+  });
+  assert.equal(verifyUpi.status, 200);
+  assert.equal(verifyUpi.body.order.payment_status, 'Paid');
+
+  // Place COD order & advance tracking via Admin Dispatch API until Delivered
+  const codOrder = await jsonReq('/api/orders', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({
+      customerName: 'Riya Tester',
+      customerEmail: email,
+      customerPhone: '9876543211',
+      shippingAddress: '14 Lotus Residency, MG Road',
+      city: 'Jaipur',
+      pincode: '302001',
+      paymentMethod: 'COD',
+      items: [{ productId: 5, quantity: 1 }]
+    })
+  });
+  assert.equal(codOrder.status, 201);
+  assert.equal(codOrder.body.order.payment_method, 'COD');
+  assert.equal(codOrder.body.order.payment_status, 'Pending on Delivery');
+
+  const orderNo = codOrder.body.order.order_number;
+  const packRes = await jsonReq(`/api/admin/orders/${orderNo}/confirm-and-pack`, {
+    method: 'POST',
+    headers: adminHeader
+  });
+  assert.equal(packRes.status, 200);
+  assert.equal(packRes.body.order.status, 'Order Packed');
+
+  const hubRes = await jsonReq(`/api/admin/orders/${orderNo}/update-tracking`, {
+    method: 'POST',
+    headers: adminHeader,
+    body: JSON.stringify({ status: 'Reached Delivery Hub', location: 'Jaipur Delivery Hub' })
+  });
+  assert.equal(hubRes.status, 200);
+
+  const pickRes = await jsonReq(`/api/admin/orders/${orderNo}/update-tracking`, {
+    method: 'POST',
+    headers: adminHeader,
+    body: JSON.stringify({
+      status: 'Picked by Delivery Partner',
+      location: 'Out for Delivery',
+      deliveryPartnerName: 'Ramesh',
+      deliveryPartnerPhone: '9876543219'
+    })
+  });
+  assert.equal(pickRes.status, 200);
+  assert.equal(pickRes.body.order.delivery_partner_name, 'Ramesh');
+
+  const delivRes = await jsonReq(`/api/admin/orders/${orderNo}/update-tracking`, {
+    method: 'POST',
+    headers: adminHeader,
+    body: JSON.stringify({ status: 'Delivered', location: 'Customer Address' })
+  });
+  assert.equal(delivRes.status, 200);
+
+  const tracked = await jsonReq(`/api/orders/track/${orderNo}`);
+  assert.equal(tracked.body.order.status, 'Delivered');
+  assert.equal(tracked.body.order.payment_status, 'Paid');
+  assert.equal(tracked.body.order.delivery_partner_name, 'Ramesh');
+
+  // Customer cancels an unshipped order before dispatch
+  const cancelRes = await jsonReq(`/api/orders/track/${upiOrder.body.order.order_number}/cancel`, {
+    method: 'POST',
+    body: JSON.stringify({ reason: 'Changed delivery address' })
+  });
+  assert.equal(cancelRes.status, 200);
+  assert.equal(cancelRes.body.order.status, 'Cancelled');
+  assert.equal(cancelRes.body.order.payment_status, 'Refund Initiated');
+
+  // Submit review & verify rating update
+  const rev = await jsonReq('/api/products/1/reviews', {
+    method: 'POST',
+    headers: authHeader,
+    body: JSON.stringify({
+      rating: 5,
+      title: 'Automated test rave review',
+      comment: 'Warm sandalwood scent lasted all evening with clean soy burn.'
+    })
+  });
+  assert.equal(rev.status, 201);
+  assert.equal(rev.body.review.verified_purchase, 1);
+
+  // Logout
+  const logout = await jsonReq('/api/auth/logout', { method: 'POST', headers: authHeader });
+  assert.equal(logout.status, 200);
+});

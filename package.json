@@ -1,0 +1,16 @@
+{
+  "name": "lumiveda-candles",
+  "version": "1.0.0",
+  "description": "LumiVeda — Hand-Poured Botanical & Sculptural Candle Storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
