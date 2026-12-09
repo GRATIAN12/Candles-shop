@@ -68,6 +68,22 @@ a {
   margin: 0 auto;
 }
 
+/* Promo Offer Bar (inside Catalog section) */
+.catalog-promo-bar {
+  background: linear-gradient(90deg, #2E1065 0%, #5B21B6 100%);
+  color: #F5ECFF;
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 1.05rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
 /* Announcement */
 .announcement-bar {
   background: #190B28;
@@ -2176,17 +2192,41 @@ h2 {
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 720px) {
-  .container { width: 100%; padding-inline: 1rem; }
-  .main-nav { display: none; }
-  .mobile-menu-btn { display: inline-flex; }
-  .header-inner, .header-inner.header-centered { display: flex; justify-content: space-between; height: auto; min-height: 62px; padding: 0.45rem 0; gap: 0.45rem; }
-  .brand-text { font-size: 1.32rem; }
-  .brand-flame svg { width: 20px; height: 20px; }
-  .header-actions { gap: 0.35rem; }
-  .icon-btn { width: 34px; height: 34px; }
-  .account-auth-btns { gap: 0.3rem; }
-  .btn-outline-sm, .btn-primary-sm { padding: 0.38rem 0.68rem; font-size: 0.76rem; white-space: nowrap; }
+@media (max-width: 760px) {
+  .container { width: 100%; padding-inline: 0.85rem; }
+  .header-inner, .header-inner.header-centered {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 54px;
+    padding: 0.5rem 0 0;
+    gap: 0.45rem;
+  }
+  .brand { order: 1; gap: 0.35rem; }
+  .brand-text { font-size: 1.04rem; letter-spacing: 0.02em; }
+  .brand-flame svg { width: 18px; height: 18px; }
+  .header-actions { order: 2; gap: 0.28rem; flex-shrink: 0; }
+  #headerSearchBtn { display: none; }
+  .icon-btn { width: 31px; height: 31px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .badge-count { min-width: 16px; height: 16px; font-size: 0.64rem; top: -3px; right: -3px; }
+  .account-auth-btns { gap: 0.25rem; }
+  .btn-outline-sm, .btn-primary-sm { padding: 0.32rem 0.56rem; font-size: 0.72rem; white-space: nowrap; }
+  .account-pill { padding: 0.24rem 0.55rem 0.24rem 0.28rem; font-size: 0.75rem; }
+  .account-avatar { width: 22px; height: 22px; font-size: 0.68rem; }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+    padding: 0.42rem 0 0.52rem;
+    border-top: 1px solid rgba(216, 180, 254, 0.18);
+  }
+  .main-nav a { font-size: 0.78rem; }
   .hero { padding: 2rem 0 2.5rem; }
   .hero-grid { gap: 1.5rem; }
   .hero-stats { grid-template-columns: 1fr; }
@@ -2217,7 +2257,5 @@ h2 {
 }
 
 @media (max-width: 460px) {
-  #headerSearchBtn { display: none; }
-  .announcement-inner { font-size: 0.75rem; gap: 0.4rem; }
   .filter-controls { grid-template-columns: 1fr; }
 }

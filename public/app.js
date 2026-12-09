@@ -1715,24 +1715,25 @@ document.getElementById('heroHampersBtn').addEventListener('click', () => {
   document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
 });
 
-document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-  const m = document.getElementById('mobileNav');
-  m.hidden = !m.hidden;
-});
-document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-  link.addEventListener('click', () => {
-    document.getElementById('mobileNav').hidden = true;
+const mobileBtn = document.getElementById('mobileMenuBtn');
+if (mobileBtn) {
+  mobileBtn.addEventListener('click', () => {
+    const m = document.getElementById('mobileNav');
+    if (m) m.hidden = !m.hidden;
   });
-});
+}
 
-document.getElementById('quickTrackBarBtn').addEventListener('click', (e) => {
-  const latest = e.currentTarget.dataset.latestOrder;
-  if (latest) {
-    document.getElementById('trackOrderInput').value = latest;
-    lookupOrderTracking(latest);
-  }
-  document.getElementById('track-section').scrollIntoView({ behavior: 'smooth' });
-});
+const quickTrackBtn = document.getElementById('quickTrackBarBtn');
+if (quickTrackBtn) {
+  quickTrackBtn.addEventListener('click', (e) => {
+    const latest = e.currentTarget.dataset.latestOrder;
+    if (latest) {
+      document.getElementById('trackOrderInput').value = latest;
+      lookupOrderTracking(latest);
+    }
+    document.getElementById('track-section').scrollIntoView({ behavior: 'smooth' });
+  });
+}
 
 document.getElementById('viewMyOrdersChip').addEventListener('click', openMyOrdersModal);
 document.getElementById('footerMyOrdersBtn').addEventListener('click', openMyOrdersModal);

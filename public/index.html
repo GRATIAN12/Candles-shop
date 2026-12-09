@@ -7,17 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
 </head>
 <body>
-  <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    <div class="container announcement-inner">
-      <span>Free delivery on orders above ₹999 &bull; Use code <strong>GLOW10</strong> for 10% off</span>
-      <button type="button" class="announcement-link" id="quickTrackBarBtn">Track Your Order &rarr;</button>
-    </div>
-  </div>
-
   <!-- Sticky Centered-Brand Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner header-centered">
@@ -62,20 +54,7 @@
             <button type="button" class="btn-primary-sm" id="openRegisterBtn">Sign Up</button>
           </div>
         </div>
-
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
       </div>
-    </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#featured" class="mobile-nav-link">Featured Candles</a>
-      <a href="#categories" class="mobile-nav-link">Categories</a>
-      <a href="#catalog" class="mobile-nav-link">Shop All Candles</a>
-      <a href="#track-section" class="mobile-nav-link">Track Order</a>
-      <a href="#reviews-spotlight" class="mobile-nav-link">Customer Reviews</a>
     </div>
   </header>
 
@@ -234,6 +213,12 @@
             <p class="section-desc" id="catalogCountText">Loading our hand-poured collection...</p>
           </div>
           <button type="button" class="btn-outline-sm" id="resetFiltersBtn" hidden>Reset All Filters</button>
+        </div>
+
+        <!-- Promo Offer Strip inside Catalog -->
+        <div class="catalog-promo-bar">
+          <span>Free delivery on orders above ₹999 &bull; Use code <strong>GLOW10</strong> for 10% off</span>
+          <button type="button" class="announcement-link" id="quickTrackBarBtn">Track Your Order &rarr;</button>
         </div>
 
         <!-- Category Tabs -->
@@ -543,6 +528,6 @@
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/app.js?v=6"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>
