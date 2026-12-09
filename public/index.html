@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LumiVeda — Hand-Poured Botanical &amp; Sculptural Candles</title>
+  <title>Velvet Flames — Hand-Poured Luxury Candles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
 <body>
   <!-- Announcement Bar -->
@@ -18,10 +18,18 @@
     </div>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Centered-Brand Header -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="LumiVeda Home">
+    <div class="container header-inner header-centered">
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#featured">Featured</a>
+        <a href="#categories">Categories</a>
+        <a href="#catalog">Shop All</a>
+        <a href="#track-section">Track Order</a>
+        <a href="#reviews-spotlight">Reviews</a>
+      </nav>
+
+      <a href="#top" class="brand" aria-label="Velvet Flames Home">
         <span class="brand-flame" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M12 2C12 2 7 7.6 7 12.2C7 15.4 9.2 18 12 18C14.8 18 17 15.4 17 12.2C17 7.6 12 2 12 2Z" fill="currentColor" opacity="0.22"/>
@@ -30,16 +38,8 @@
             <rect x="9" y="19" width="6" height="2.2" rx="1.1" fill="currentColor"/>
           </svg>
         </span>
-        <span class="brand-text">LumiVeda</span>
+        <span class="brand-text">Velvet Flames</span>
       </a>
-
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#featured">Featured</a>
-        <a href="#categories">Categories</a>
-        <a href="#catalog">Shop All</a>
-        <a href="#track-section">Track Order</a>
-        <a href="#reviews-spotlight">Reviews</a>
-      </nav>
 
       <div class="header-actions">
         <button type="button" class="icon-btn" id="headerSearchBtn" title="Search candles" aria-label="Search candles">
@@ -84,20 +84,72 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <h1>Hand-Poured Soy &amp; Beeswax Candles</h1>
+          <span class="hero-pill">Luxury Botanical Wax &bull; Hand-Poured Candles</span>
+          <h1>Sculpted <span class="hero-accent">Velvet</span> Light for Slow Evenings</h1>
           <p class="hero-subtitle">
-            Simple, clean-burning scented candles, decorative pieces, hampers, and gift sets.
+            Discover clean-burning scented apothecary jars, sculptural beeswax accents, and ribbon-wrapped gift hampers crafted with pure botanical oils.
           </p>
           <div class="hero-ctas">
-            <a href="#catalog" class="btn-primary">Shop Candles</a>
-            <button type="button" class="btn-secondary" id="heroHampersBtn">Gift Hampers</button>
+            <a href="#catalog" class="btn-primary">Explore Collection</a>
+            <button type="button" class="btn-secondary" id="heroHampersBtn">Shop Gift Hampers</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <strong>100% Natural</strong>
+              <span>Soy &amp; Beeswax Blend</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong>45–95 Hrs</strong>
+              <span>Slow Soot-Free Burn</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong>4.9 ★ Rated</strong>
+              <span>Verified Candle Lovers</span>
+            </div>
           </div>
         </div>
 
         <div class="hero-media">
           <div class="hero-image-frame">
-            <img src="/images/hero-candles.jpg" alt="Hand-poured candles" />
+            <img src="/images/hero-candles.jpg" alt="Velvet Flames hand-poured luxury candles" />
+            <div class="hero-floating-glass">
+              <span class="floating-dot"></span>
+              <div>
+                <strong>Velvet Flames Signature Atelier</strong>
+                <p>Pure essential oils &bull; Unbleached cotton wicks</p>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship Strip -->
+    <section class="craft-strip" aria-label="Brand Promises">
+      <div class="container craft-strip-grid">
+        <div class="craft-item">
+          <div class="craft-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C12 2 7 8 7 12.5A5 5 0 0 0 17 12.5C17 8 12 2 12 2Z"/></svg>
+          </div>
+          <div><strong>Clean Botanical Wax</strong><span>Zero paraffin or synthetic toxins</span></div>
+        </div>
+        <div class="craft-item">
+          <div class="craft-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8Z"/></svg>
+          </div>
+          <div><strong>Hand-Poured Batches</strong><span>Cured for rich room-filling throw</span></div>
+        </div>
+        <div class="craft-item">
+          <div class="craft-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div><strong>Ekart Live Tracking</strong><span>Real-time hub &amp; partner updates</span></div>
+        </div>
+        <div class="craft-item">
+          <div class="craft-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div><strong>UPI &amp; COD Ready</strong><span>Instant QR checkout or pay at door</span></div>
         </div>
       </div>
     </section>
@@ -107,9 +159,11 @@
       <div class="container">
         <div class="section-header">
           <div>
+            <span class="eyebrow">Curated Highlights</span>
             <h2>Featured Candles</h2>
+            <p class="section-desc">Our most-loved scented vessels, sculptural pillars, and luxury gift boxes.</p>
           </div>
-          <a href="#catalog" class="link-arrow">View all &rarr;</a>
+          <a href="#catalog" class="link-arrow">View full collection &rarr;</a>
         </div>
         <div class="product-grid" id="featuredGrid">
           <!-- Populated dynamically -->
@@ -121,28 +175,50 @@
     <section class="section section-tinted" id="categories">
       <div class="container">
         <div class="section-header centered">
-          <h2>Categories</h2>
+          <span class="eyebrow">Browse by Craft</span>
+          <h2>Shop by Category</h2>
+          <p class="section-desc">From serene aromatherapy jars to sculptural beeswax art and luxury gifting.</p>
         </div>
 
-        <div class="category-grid">
-          <button type="button" class="category-card simple-cat" data-category="scented">
-            <h3>Scented</h3>
-            <p>Warm &amp; floral jar candles</p>
+        <div class="bento-cat-grid">
+          <button type="button" class="bento-cat-card" data-category="scented">
+            <img src="/images/scented-sandalwood.jpg" alt="Scented candles" loading="lazy" />
+            <div class="bento-cat-overlay">
+              <span class="cat-pill-tag">Aromatherapy</span>
+              <h3>Scented Candles</h3>
+              <p>Sandalwood, lavender &amp; citrus jars</p>
+              <span class="cat-explore">Explore Scented &rarr;</span>
+            </div>
           </button>
 
-          <button type="button" class="category-card simple-cat" data-category="decorative">
-            <h3>Decorative</h3>
-            <p>Sculptural &amp; taper candles</p>
+          <button type="button" class="bento-cat-card" data-category="decorative">
+            <img src="/images/decorative-bubble.jpg" alt="Decorative sculptural candles" loading="lazy" />
+            <div class="bento-cat-overlay">
+              <span class="cat-pill-tag">Sculptural</span>
+              <h3>Decorative Candles</h3>
+              <p>Bubble cubes, twisted tapers &amp; pillars</p>
+              <span class="cat-explore">Explore Decorative &rarr;</span>
+            </div>
           </button>
 
-          <button type="button" class="category-card simple-cat" data-category="hamper">
-            <h3>Hamper</h3>
-            <p>Curated candle gift boxes</p>
+          <button type="button" class="bento-cat-card" data-category="hamper">
+            <img src="/images/hamper-luxury.jpg" alt="Luxury candle hampers" loading="lazy" />
+            <div class="bento-cat-overlay">
+              <span class="cat-pill-tag">Curated Sets</span>
+              <h3>Candle Hampers</h3>
+              <p>Multi-candle boxes with brass wick tools</p>
+              <span class="cat-explore">Explore Hampers &rarr;</span>
+            </div>
           </button>
 
-          <button type="button" class="category-card simple-cat" data-category="gift">
-            <h3>Gift Candles</h3>
-            <p>Ready-to-gift keepsakes</p>
+          <button type="button" class="bento-cat-card" data-category="gift">
+            <img src="/images/gift-velvet.jpg" alt="Gift candles" loading="lazy" />
+            <div class="bento-cat-overlay">
+              <span class="cat-pill-tag">Gifting</span>
+              <h3>Gift Candles</h3>
+              <p>Velvet keepsakes, trios &amp; favors</p>
+              <span class="cat-explore">Explore Gift Candles &rarr;</span>
+            </div>
           </button>
         </div>
       </div>
@@ -236,7 +312,7 @@
             <span class="eyebrow">Live Dispatch Updates</span>
             <h2>Track Your Candle Order</h2>
             <p class="section-desc">
-              Enter your LumiVeda order number to inspect real-time pouring, packing, and courier transit updates.
+              Enter your Velvet Flames order number to inspect real-time packing, delivery hub, and partner updates.
             </p>
             <form class="track-form" id="trackOrderForm">
               <input type="text" id="trackOrderInput" placeholder="Order number" required />
@@ -253,7 +329,7 @@
             <div class="track-placeholder">
               <div class="track-placeholder-icon">🕯️</div>
               <h3>Track your parcel</h3>
-              <p>Enter your LumiVeda order number on the left after placing an order to see live tracking updates.</p>
+              <p>Enter your Velvet Flames order number on the left after placing an order to see live tracking updates.</p>
             </div>
           </div>
         </div>
@@ -274,15 +350,43 @@
         </div>
       </div>
     </section>
+
+    <!-- Candle Care Ritual Section -->
+    <section class="ritual-section">
+      <div class="container">
+        <div class="section-header centered" style="margin-bottom:2.2rem;">
+          <span class="eyebrow" style="color:#E9D5FF;">Atelier Care Guide</span>
+          <h2 style="color:#FFFFFF;">Make Every Flame Last Longer</h2>
+          <p class="section-desc" style="color:#D8C7FB;">Three simple habits to keep your Velvet Flames candles burning cleanly and evenly.</p>
+        </div>
+        <div class="ritual-grid">
+          <div class="ritual-card">
+            <span class="ritual-num">01</span>
+            <h3>Trim Wick to 5mm</h3>
+            <p>Trim the cotton wick before every lighting to prevent smoke and keep the flame steady and bright.</p>
+          </div>
+          <div class="ritual-card">
+            <span class="ritual-num">02</span>
+            <h3>Full First Melt Pool</h3>
+            <p>Allow your soy candle to burn 2–3 hours on its first lighting so the wax melts evenly to the jar edges.</p>
+          </div>
+          <div class="ritual-card">
+            <span class="ritual-num">03</span>
+            <h3>Reuse Your Vessels</h3>
+            <p>Wash finished ceramic and fluted glass jars with warm water to reuse them as desk organizers or planters.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <div class="footer-brand">LumiVeda</div>
+        <div class="footer-brand">Velvet Flames</div>
         <p class="footer-copy">
-          Hand-poured soy and beeswax candles crafted in small batches in Jaipur. Designed for warm light, calm rituals, and memorable gifting.
+          Hand-poured soy and beeswax candles crafted in small batches with pure botanical oils. Designed for warm light, calm rituals, and memorable gifting.
         </p>
       </div>
       <div>
@@ -307,11 +411,11 @@
       </div>
       <div>
         <h4>Atelier Support</h4>
-        <p class="footer-copy">care@lumiveda.in<br />+91 98290 44120<br />Mon–Sat, 10 AM – 7 PM IST</p>
+        <p class="footer-copy">care@velvetflames.in<br />+91 98290 44120<br />Mon–Sat, 10 AM – 7 PM IST</p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; 2026 LumiVeda Botanical Candles. All rights reserved.</span>
+      <span>&copy; 2026 Velvet Flames. All rights reserved.</span>
       <span>Promo codes: <strong>GLOW10</strong> &bull; <strong>WELCOME15</strong></span>
     </div>
   </footer>
@@ -383,7 +487,7 @@
         <div class="form-error" id="loginError" hidden></div>
         <button type="submit" class="btn-primary btn-full">Sign In</button>
         <div class="auth-switch-row">
-          <span>New to LumiVeda?</span>
+          <span>New to Velvet Flames?</span>
           <button type="button" class="auth-switch-link" id="switchToRegisterBtn">Create an account</button>
         </div>
       </form>
@@ -439,6 +543,6 @@
   <!-- Toast Notification -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=6"></script>
 </body>
 </html>

@@ -20,4 +20,4 @@ services:
       - key: MERCHANT_NAME
         value: GRATIAN MASCARENHAS
       - key: SHOP_NAME
-        value: LumiVeda Candles
+        value: Velvet Flames

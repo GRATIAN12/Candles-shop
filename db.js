@@ -116,7 +116,7 @@ function initSchema() {
       status TEXT NOT NULL,
       courier_name TEXT DEFAULT 'Ekart Logistics',
       awb_number TEXT DEFAULT '',
-      current_location TEXT DEFAULT 'Jaipur Fulfillment Hub',
+      current_location TEXT DEFAULT 'Velvet Flames Fulfillment Hub',
       delivery_partner_name TEXT DEFAULT '',
       delivery_partner_phone TEXT DEFAULT '',
       status_history TEXT NOT NULL,
@@ -146,7 +146,7 @@ function initSchema() {
     db.exec("ALTER TABLE orders ADD COLUMN awb_number TEXT DEFAULT '';");
   }
   if (!orderCols.some((c) => c.name === 'current_location')) {
-    db.exec("ALTER TABLE orders ADD COLUMN current_location TEXT DEFAULT 'Jaipur Fulfillment Hub';");
+    db.exec("ALTER TABLE orders ADD COLUMN current_location TEXT DEFAULT 'Velvet Flames Fulfillment Hub';");
   }
   if (!orderCols.some((c) => c.name === 'delivery_partner_name')) {
     db.exec("ALTER TABLE orders ADD COLUMN delivery_partner_name TEXT DEFAULT '';");
@@ -178,6 +178,7 @@ function seedDatabase() {
     for (const [slug, desc] of Object.entries(simpleDescriptions)) {
       syncDesc.run(desc, desc, slug);
     }
+    db.prepare("UPDATE products SET name = 'Velvet Flames Signature Atelier Hamper' WHERE slug = 'signature-atelier-hamper'").run();
     db.prepare("DELETE FROM orders WHERE order_number = 'LUM-2026-1001'").run();
     return;
   }
@@ -292,7 +293,7 @@ function seedDatabase() {
     // HAMPER CANDLES
     {
       slug: 'signature-atelier-hamper',
-      name: 'LumiVeda Signature Atelier Hamper',
+      name: 'Velvet Flames Signature Atelier Hamper',
       category: 'hamper',
       scent_family: 'Woody & Warm',
       price: 2499,

@@ -1,7 +1,7 @@
 {
-  "name": "lumiveda-candles",
+  "name": "velvet-flames-candles",
   "version": "1.0.0",
-  "description": "LumiVeda — Hand-Poured Botanical & Sculptural Candle Storefront",
+  "description": "Velvet Flames — Hand-Poured Luxury Soy & Beeswax Candle Storefront",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

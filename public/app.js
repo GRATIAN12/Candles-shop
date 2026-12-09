@@ -240,18 +240,26 @@ function isWishlisted(productId) {
 
 function createProductCardHTML(p) {
   const wishActive = isWishlisted(p.id);
+  const discountPct =
+    p.original_price && p.original_price > p.price
+      ? Math.round(((p.original_price - p.price) / p.original_price) * 100)
+      : 0;
+  const topNotes = Array.isArray(p.notes) ? p.notes.slice(0, 2) : [];
 
   return `
     <article class="product-card" data-product-id="${p.id}">
       <div class="product-media" data-open-product="${p.id}">
         <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+        ${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ''}
         <button type="button" class="wish-toggle ${wishActive ? 'active' : ''}" data-toggle-wish="${p.id}" aria-label="Toggle wishlist">
           ${wishActive ? '♥' : '♡'}
         </button>
+        <span class="quick-view-pill">Quick View</span>
       </div>
       <div class="product-body">
         <div class="product-meta">
           <span>${escapeHtml(categoryLabel(p.category))}</span>
+          <span>${escapeHtml(p.burn_time)}</span>
         </div>
         <h3 class="product-title" data-open-product="${p.id}">${escapeHtml(p.name)}</h3>
         <div class="product-rating-row">
@@ -259,9 +267,12 @@ function createProductCardHTML(p) {
           <strong>${p.avg_rating ? p.avg_rating.toFixed(1) : 'New'}</strong>
           <span style="color:var(--ink-muted)">(${p.review_count})</span>
         </div>
+        ${topNotes.length ? `<div class="product-notes-mini">${topNotes.map((n) => `<span>${escapeHtml(n)}</span>`).join('')}</div>` : ''}
         <p class="product-short">${escapeHtml(p.short_desc)}</p>
         <div class="product-price-row">
           <span class="price-current">${formatINR(p.price)}</span>
+          ${p.original_price ? `<span class="price-mrp">${formatINR(p.original_price)}</span>` : ''}
+          ${discountPct > 0 ? `<span class="price-off">${discountPct}% OFF</span>` : ''}
         </div>
         <div class="product-actions">
           <button type="button" class="btn-outline-sm" data-open-product="${p.id}">Details</button>
@@ -662,19 +673,31 @@ async function openProductModal(productId) {
           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
         </div>
         <div>
-          <span class="eyebrow">${escapeHtml(categoryLabel(p.category))}</span>
+          <span class="eyebrow">${escapeHtml(categoryLabel(p.category))} &bull; ${escapeHtml(p.scent_family)}</span>
           <h2 style="margin-bottom:0.5rem;">${escapeHtml(p.name)}</h2>
           <div class="product-rating-row">
             <span class="stars">${renderStars(p.avg_rating)}</span>
             <strong>${p.avg_rating ? p.avg_rating.toFixed(1) : 'New'}</strong>
-            <span style="color:var(--ink-muted)">(${totalReviews} reviews)</span>
+            <span style="color:var(--ink-muted)">(${totalReviews} customer reviews)</span>
           </div>
 
           <div class="product-price-row" style="margin:0.8rem 0;">
             <span class="price-current" style="font-size:1.5rem;">${formatINR(p.price)}</span>
+            ${p.original_price ? `<span class="price-mrp">${formatINR(p.original_price)}</span>` : ''}
           </div>
 
-          <p style="color:var(--ink-muted);font-size:0.95rem;margin-bottom:1.2rem;">${escapeHtml(p.description)}</p>
+          <p style="color:var(--ink-muted);font-size:0.95rem;margin-bottom:0.85rem;">${escapeHtml(p.description)}</p>
+
+          <div class="notes-list">
+            ${p.notes.map((n) => `<span class="note-pill">${escapeHtml(n)}</span>`).join('')}
+          </div>
+
+          <div class="specs-grid">
+            <div><strong>Burn Time:</strong> ${escapeHtml(p.burn_time)}</div>
+            <div><strong>Net Weight:</strong> ${escapeHtml(p.weight)}</div>
+            <div><strong>Stock:</strong> ${p.stock > 0 ? `${p.stock} available` : 'Out of stock'}</div>
+            <div><strong>Payment:</strong> UPI &amp; COD</div>
+          </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;">
             <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.86rem;">
@@ -1024,7 +1047,7 @@ const UPI_PAYMENT_APPS = [
 ];
 
 function buildUpiAppUrl(app, total) {
-  const params = `pa=8088236759%40superyes&pn=GRATIAN%20MASCARENHAS&am=${Number(total).toFixed(2)}&cu=INR&tn=LumiVeda%20Candles%20Order`;
+  const params = `pa=8088236759%40superyes&pn=GRATIAN%20MASCARENHAS&am=${Number(total).toFixed(2)}&cu=INR&tn=Velvet%20Flames%20Order`;
   const isAndroid = /Android/i.test(navigator.userAgent || '');
   if (isAndroid && app.androidPkg) {
     return `intent://pay?${params}#Intent;scheme=upi;package=${app.androidPkg};end`;
@@ -1270,7 +1293,7 @@ function renderTrackOrderCard(order, isLiveConnected = false) {
     <div class="courier-banner">
       <span><strong>Courier:</strong> ${escapeHtml(order.courier_name || 'Ekart Logistics')}</span>
       <span><strong>AWB:</strong> ${escapeHtml(order.awb_number || 'Assigning')}</span>
-      <span><strong>Current Hub:</strong> ${escapeHtml(order.current_location || 'Jaipur Fulfillment Hub')}</span>
+      <span><strong>Current Hub:</strong> ${escapeHtml(order.current_location || 'Velvet Flames Fulfillment Hub')}</span>
       <span><strong>Delivery Partner:</strong> ${
         order.delivery_partner_name
           ? `${escapeHtml(order.delivery_partner_name)}${order.delivery_partner_phone ? ` (${escapeHtml(order.delivery_partner_phone)})` : ''}`
@@ -1603,7 +1626,7 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  const catCard = e.target.closest('.category-card');
+  const catCard = e.target.closest('.category-card, .bento-cat-card');
   if (catCard) {
     updateCategoryUI(catCard.dataset.category);
     document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
@@ -1834,7 +1857,7 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
     applyFiltersAndRenderCatalog();
     refreshRealOrderChips();
     closeAllOverlays();
-    showToast(`Account created! Welcome to LumiVeda, ${res.user.name}.`);
+    showToast(`Account created! Welcome to Velvet Flames, ${res.user.name}.`);
   } catch (err) {
     errBox.textContent = err.message;
     errBox.hidden = false;

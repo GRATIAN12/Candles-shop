@@ -93,7 +93,7 @@ function renderOrders() {
             <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:0.2rem;">
               AWB: <strong>${escapeHtml(o.awb_number || 'N/A')}</strong> &bull;
               Courier: <strong>${escapeHtml(o.courier_name || 'Ekart Logistics')}</strong> &bull;
-              Hub: <strong>${escapeHtml(o.current_location || 'Jaipur Fulfillment Hub')}</strong>
+              Hub: <strong>${escapeHtml(o.current_location || 'Velvet Flames Fulfillment Hub')}</strong>
             </div>
           </div>
           <div style="display:flex;gap:0.5rem;align-items:center;">

@@ -16,7 +16,7 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'LumiAdmin@2026';
 const ADMIN_SECRET = process.env.ADMIN_SECRET || crypto.randomBytes(32).toString('hex');
 const MERCHANT_UPI_ID = process.env.MERCHANT_UPI_ID || '8088236759@superyes';
 const MERCHANT_NAME = process.env.MERCHANT_NAME || 'GRATIAN MASCARENHAS';
-const SHOP_NAME = process.env.SHOP_NAME || 'LumiVeda Candles';
+const SHOP_NAME = process.env.SHOP_NAME || 'Velvet Flames';
 
 // Real-time SSE subscribers keyed by uppercase order_number
 const orderSubscribers = new Map();
@@ -24,12 +24,12 @@ const orderSubscribers = new Map();
 const ORDER_STAGES = [
   {
     status: 'Order Confirmed',
-    location: 'Jaipur Fulfillment Hub',
-    note: 'Order confirmed at LumiVeda atelier.'
+    location: 'Velvet Flames Fulfillment Hub',
+    note: 'Order confirmed at Velvet Flames atelier.'
   },
   {
     status: 'Order Packed',
-    location: 'Jaipur Fulfillment Hub',
+    location: 'Velvet Flames Fulfillment Hub',
     note: 'Candles packed safely and ready for courier handover.'
   },
   {
@@ -300,7 +300,7 @@ async function handleApi(req, res, url) {
 
   // Health
   if (method === 'GET' && pathname === '/api/health') {
-    return sendJson(res, 200, { ok: true, service: 'LumiVeda Candles' });
+    return sendJson(res, 200, { ok: true, service: SHOP_NAME });
   }
 
   // UPI Dynamic Exact-Amount QR Code
@@ -341,6 +341,9 @@ async function handleApi(req, res, url) {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return sendJson(res, 400, { error: 'Please enter a valid email address.' });
+    }
+    if (phone && !/^[0-9+\-\s]{8,15}$/.test(phone)) {
+      return sendJson(res, 400, { error: 'Please enter a valid phone number (8–15 digits).' });
     }
     if (password.length < 6) {
       return sendJson(res, 400, { error: 'Password must be at least 6 characters long.' });
@@ -765,7 +768,7 @@ async function handleApi(req, res, url) {
     const orderNumber = `LUM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const awbNumber = `EKRT${Math.floor(10000000 + Math.random() * 90000000)}`;
     const courierName = 'Ekart Logistics';
-    const currentLocation = 'Jaipur Fulfillment Hub';
+    const currentLocation = 'Velvet Flames Fulfillment Hub';
     const paymentStatus = paymentMethod === 'UPI' ? 'UTR Submitted (Verifying)' : 'Pending on Delivery';
     const initialNote =
       paymentMethod === 'UPI'
@@ -925,7 +928,7 @@ async function handleApi(req, res, url) {
     history.push({
       status: 'Cancelled',
       timestamp: nowTimestamp(),
-      location: order.current_location || 'Jaipur Fulfillment Hub',
+      location: order.current_location || 'Velvet Flames Fulfillment Hub',
       note: reason
     });
 
@@ -1010,7 +1013,7 @@ async function handleApi(req, res, url) {
     history.push({
       status: order.status,
       timestamp: nowTimestamp(),
-      location: order.current_location || 'Jaipur Fulfillment Hub',
+      location: order.current_location || 'Velvet Flames Fulfillment Hub',
       note
     });
 
@@ -1031,6 +1034,9 @@ async function handleApi(req, res, url) {
     const code = adminConfirmPackMatch[1].toUpperCase();
     const order = db.prepare('SELECT * FROM orders WHERE UPPER(order_number) = ?').get(code);
     if (!order) return sendJson(res, 404, { error: 'Order not found.' });
+    if (order.status === 'Cancelled' || order.status === 'Delivered') {
+      return sendJson(res, 400, { error: `Cannot pack an order that is already ${order.status}.` });
+    }
 
     const ts = nowTimestamp();
     const history = JSON.parse(order.status_history || '[]');
@@ -1038,14 +1044,14 @@ async function handleApi(req, res, url) {
       history.push({
         status: 'Order Confirmed',
         timestamp: ts,
-        location: 'Jaipur Fulfillment Hub',
+        location: 'Velvet Flames Fulfillment Hub',
         note: 'Order confirmed by seller.'
       });
     }
     history.push({
       status: 'Order Packed',
       timestamp: ts,
-      location: 'Jaipur Fulfillment Hub',
+      location: 'Velvet Flames Fulfillment Hub',
       note: 'Order confirmed and packed together; ready for Ekart hub handover.'
     });
 
@@ -1056,7 +1062,7 @@ async function handleApi(req, res, url) {
 
     db.prepare(`
       UPDATE orders
-      SET status = 'Order Packed', current_location = 'Jaipur Fulfillment Hub',
+      SET status = 'Order Packed', current_location = 'Velvet Flames Fulfillment Hub',
           payment_status = ?, status_history = ?
       WHERE id = ?
     `).run(nextPaymentStatus, JSON.stringify(history), order.id);
@@ -1075,6 +1081,9 @@ async function handleApi(req, res, url) {
     const code = adminTrackMatch[1].toUpperCase();
     const order = db.prepare('SELECT * FROM orders WHERE UPPER(order_number) = ?').get(code);
     if (!order) return sendJson(res, 404, { error: 'Order not found.' });
+    if (order.status === 'Cancelled') {
+      return sendJson(res, 400, { error: 'Cancelled orders cannot be moved to another stage.' });
+    }
 
     const body = await readJsonBody(req);
     const allowedStatuses = [
@@ -1240,7 +1249,7 @@ if (require.main === module) {
   const os = require('node:os');
   const server = createAppServer();
   server.listen(PORT, '0.0.0.0', () => {
-    console.log(`LumiVeda Candle Storefront running at http://127.0.0.1:${PORT}`);
+    console.log(`${SHOP_NAME} storefront running at http://127.0.0.1:${PORT}`);
     const nets = os.networkInterfaces();
     for (const list of Object.values(nets)) {
       for (const iface of list) {
